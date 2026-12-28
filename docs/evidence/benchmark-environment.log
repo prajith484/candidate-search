@@ -1,0 +1,21 @@
+Benchmark environment captured 2026-12-28T20:53:18.1726834+05:30
+CPU: AMD Ryzen 5 5600H with Radeon Graphics (6 cores / 12 logical processors, max 3301 MHz)
+OS: Microsoft Windows 11 Home Single Language version 10.0.26300 build 26300
+RAM: 15.3 GB total
+Physical disk: SAMSUNG MZVL8512HELU-00BH1 media=SSD bus=NVMe size=476.9 GB
+Volume C: size=279.7 GB free=3.7 GB
+Volume E: size=195.3 GB free=34.6 GB
+Runtime: dotnet SDK 10.0.405, Node v22.16.0, k6 k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+API: http://localhost:5080 (Kestrel, environment Production, EF command logging Warning)
+PostgreSQL: PostgreSQL 18.1 on x86_64-windows, compiled by msvc-19.44.35219, 64-bit
+PostgreSQL: data_directory=E:/pgdata
+PostgreSQL: shared_buffers=128MB
+PostgreSQL: work_mem=4MB
+PostgreSQL: maintenance_work_mem=64MB
+PostgreSQL: effective_cache_size=4GB
+PostgreSQL: max_connections=100
+PostgreSQL: max_parallel_workers_per_gather=2
+PostgreSQL: synchronous_commit=on
+PostgreSQL: random_page_cost=4
+PostgreSQL: db_size=79 MB
+PostgreSQL: candidates=100085

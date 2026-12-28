@@ -1,0 +1,5 @@
+Low-rate k6 search run at 10M dataset after VACUUM (ANALYZE)
+k6_start_local=2026-12-28T21:19:59.7492870+05:30
+k6_end_local=2026-12-28T21:20:31.8738091+05:30
+k6_exit=99
+run=RATE=2 DURATION=30s PRE_VUS=5 MAX_VUS=30

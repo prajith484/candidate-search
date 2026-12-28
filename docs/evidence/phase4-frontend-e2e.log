@@ -1,0 +1,120 @@
+
+===== Route guards =====
+PASS  / redirects unauthenticated visitors to /login
+PASS  /search redirects unauthenticated visitors to /login
+PASS  login page shows heading, link to register
+
+===== Register page =====
+PASS  register page shows password rules  Password rules ΓÇó At least 8 characters ΓÇó At most 72 bytes (UTF-8) ΓÇó An uppercase letter ΓÇó A lowercase letter ΓÇó A number ΓÇó A special character
+PASS  password rules start unmet
+PASS  empty submit shows field errors  ["Email is required.","Password is required.","Please confirm your password.","Invite code is required."]
+PASS  client validation: email format, weak password rules, confirm mismatch  Enter a valid email address. Password must be at least 8 characters long. Password must contain an uppercase letter. Password must contain a number. Password must contain a special character. Passwords do not match.
+PASS  weak password satisfies lowercase rule only (no lowercase error, no byte-length error)  Enter a valid email address. Password must be at least 8 characters long. Password must contain an uppercase letter. Password must contain a number. Password must contain a special character. Passwords do not match.
+PASS  all six password rules turn met for a strong password  met=6
+PASS  valid registration -> 201 and redirect to /login  code=201
+PASS  login page shows registration success message
+PASS  duplicate email (other tenant) -> 409 with "Email is already taken." under email  code=409 text="Email is already taken."
+PASS  inputs re-enabled after failed registration
+PASS  unknown invite code -> 400 with error under invite code
+PASS  register page links to login
+
+===== Login page =====
+PASS  wrong password -> generic "Invalid email or password."  code=401 text="Invalid email or password."
+PASS  login inputs usable after 401
+PASS  unknown email -> same generic message
+PASS  login: inputs and button disabled while submitting  {"button":true,"email":true,"password":true,"label":"Logging inΓÇª"}
+PASS  valid login -> 200, lands on /search
+PASS  access and refresh tokens stored in sessionStorage
+PASS  header shows app name and Logout
+
+===== Search page: initial load and defaults =====
+PASS  initial search (defaults) matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  default sort is created date descending
+PASS  default page size is 10
+PASS  first page has 10 rows  rows=10
+PASS  caller is excluded from results  caller id=251
+PASS  table has the required columns  ["Name","Age","Gender","Education","Location","Created","Last login"]
+PASS  created dates are rendered as dates
+PASS  some candidates show "Never" for last login when sorting by last login
+
+===== Filters and validation =====
+PASS  search updates the URL query  http://127.0.0.1:5173/search?minAge=25&maxAge=30
+PASS  age 25-30 filter matches API  total "6 candidates" vs "6 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 6/6
+PASS  all age-filtered rows are within 25-30
+PASS  minAge > maxAge shows error and does not call API  requests=0 errors=["Max age must be greater than or equal to min age."]
+PASS  Search button with invalid range keeps error and still does not call API  requests=0
+PASS  Reset clears URL, inputs, errors and sort defaults  http://127.0.0.1:5173/search
+PASS  after reset matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  gender filter updates URL
+PASS  gender=Female matches API  total "16 candidates" vs "16 candidates", page "Page 1 of 2" vs "Page 1 of 2", rows 10/10
+PASS  education filters update URL  http://127.0.0.1:5173/search?gender=Female&education=B.Tech&education=MBA
+PASS  education B.Tech + MBA matches API  total "16 candidates" vs "16 candidates", page "Page 1 of 2" vs "Page 1 of 2", rows 10/10
+PASS  debounced typing issues exactly one search request  requests=1
+PASS  debounced location is in the URL  http://127.0.0.1:5173/search?location=india&education=B.Tech&education=MBA
+PASS  location=india + education matches API  total "13 candidates" vs "13 candidates", page "Page 1 of 2" vs "Page 1 of 2", rows 10/10
+PASS  reload keeps filters from the URL
+PASS  after reload (URL state restored) matches API  total "13 candidates" vs "13 candidates", page "Page 1 of 2" vs "Page 1 of 2", rows 10/10
+PASS  combined filters matches API  total "0 candidates" vs "0 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 0/0
+PASS  combined filters return fewer results than unfiltered  combined=0 initial=45
+PASS  createdFrom > createdTo is rejected client-side  ["Created To must be on or after Created From."]
+PASS  lastLoginFrom > lastLoginTo is rejected client-side  ["Created To must be on or after Created From.","Last login To must be on or after Last login From."]
+PASS  valid date ranges clear errors and update URL  http://127.0.0.1:5173/search?minAge=25&maxAge=45&gender=Female&location=india&education=B.Tech&education=MBA&createdFrom=2026-10-01&createdTo=2026-12-31&lastLoginFrom=2026-12-01&lastLoginTo=2026-12-31
+PASS  date range filters matches API  total "0 candidates" vs "0 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 0/0
+PASS  last-login range excludes rows without last login
+
+===== Sorting =====
+PASS  reset before sorting matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  age ascending is in the URL  http://127.0.0.1:5173/search?sortBy=age&sortDir=asc
+PASS  sort age asc matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  sort change resets to page 1 and shows youngest first  first=21
+PASS  sort age desc matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  age descending puts the oldest first  60 >= 59
+PASS  sort last login desc matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+PASS  last login descending: page 1 has dated rows (NULLs sort last)
+PASS  last page of lastLogin desc contains "Never" rows  ["Never","Never","Never","Never","Never"]
+PASS  Next is disabled on the last page
+PASS  changing sort direction resets to page 1  Page 1 of 5
+PASS  last login ascending: page 1 shows dated rows (NULLs still sort last)
+
+===== Pagination and page size =====
+PASS  Prev is disabled on page 1
+PASS  Next goes to page 2 and updates URL  http://127.0.0.1:5173/search?page=2
+PASS  page 2 shows different rows than page 1 and Prev is enabled
+PASS  page 2 matches API  total "45 candidates" vs "45 candidates", page "Page 2 of 5" vs "Page 2 of 5", rows 10/10
+PASS  Prev goes back to page 1
+PASS  changing page size resets to page 1 and updates URL  http://127.0.0.1:5173/search?pageSize=20
+PASS  pageSize=20 matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 3" vs "Page 1 of 3", rows 20/20
+PASS  page size 20 renders 20 rows
+PASS  pageSize=50 matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 45/45
+PASS  page size 50 renders all rows on one page and disables both pager buttons
+PASS  on page 2 before new search
+PASS  new filter resets page to 1  http://127.0.0.1:5173/search?gender=Male
+
+===== Empty state and Reset =====
+PASS  empty result shows "No candidates match your filters"  No candidates match your filters
+PASS  empty result shows 0 candidates, Page 1 of 1 and disabled pager
+PASS  Reset clears location and restores results
+PASS  after reset from empty state matches API  total "45 candidates" vs "45 candidates", page "Page 1 of 5" vs "Page 1 of 5", rows 10/10
+
+===== Loading indicator, network error and Retry =====
+PASS  loading indicator is visible while a search is in flight  aria-busy=true
+PASS  network failure shows readable error with Retry  Could not reach the server. Check your connection and try again.
+PASS  Retry recovers and shows results for the failed query
+PASS  after retry matches API  total "3 candidates" vs "3 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 3/3
+
+===== Refresh tokens and 401 handling =====
+PASS  expired/invalid access token is refreshed transparently and the search retried  status=200
+PASS  after token refresh (gender=Other) matches API  total "4 candidates" vs "4 candidates", page "Page 1 of 1" vs "Page 1 of 1", rows 4/4
+PASS  401 with failed refresh clears tokens and redirects to /login
+PASS  login page explains that the session expired  Your session has expired. Please log in again.
+PASS  /search is protected again after session cleared
+
+===== Logout =====
+PASS  can log in again after session expiry
+PASS  Logout calls the API, clears session and redirects to /login  status=204
+
+===== Runtime errors =====
+PASS  no uncaught page errors occurred
+
+SUMMARY pass=93 fail=0
+test user: ui.1798470289973@example.test

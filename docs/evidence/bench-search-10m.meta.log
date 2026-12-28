@@ -1,0 +1,5 @@
+Steady-state k6 search run at 10M dataset
+k6_start_local=2026-12-28T21:16:26.4071321+05:30
+k6_end_local=2026-12-28T21:17:28.7714378+05:30
+k6_exit=99
+run=RATE=30 DURATION=30s PRE_VUS=60 MAX_VUS=150

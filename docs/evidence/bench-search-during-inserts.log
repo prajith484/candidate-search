@@ -1,0 +1,63 @@
+
+
+  Γûê THRESHOLDS 
+
+    checks
+    Γ£ù 'rate>0.99' rate=95.08%
+
+    http_req_duration
+    Γ£ù 'p(95)<1500' p(95)=5.62s
+
+    http_req_failed
+    Γ£ù 'rate<0.01' rate=4.91%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 7074   57.306877/s
+    checks_succeeded...: 95.08% 6726 out of 7074
+    checks_failed......: 4.91%  348 out of 7074
+
+    Γ£ù status is 200
+      Γå│  95% ΓÇö Γ£ô 3363 / Γ£ù 174
+    Γ£ù body has search shape
+      Γå│  95% ΓÇö Γ£ô 3363 / Γ£ù 174
+
+    CUSTOM
+    query_age_25_35_asc......................: avg=324.86ms min=51.87ms med=192.14ms p(90)=682.5ms p(95)=972.59ms p(99)=1.71s max=2.63s 
+    query_age_25_35_asc_failed...............: 23     0.186324/s
+    query_age_desc_page3.....................: avg=2.11s    min=83.24ms med=1.42s    p(90)=4.62s   p(95)=5.58s    p(99)=7.62s max=8.39s 
+    query_age_desc_page3_failed..............: 17     0.137718/s
+    query_combined_filters...................: avg=1.47s    min=68.7ms  med=1.15s    p(90)=2.91s   p(95)=3.38s    p(99)=4.49s max=4.9s  
+    query_combined_filters_failed............: 26     0.210627/s
+    query_default_created_desc...............: avg=3.2s     min=72.38ms med=2.97s    p(90)=6.23s   p(95)=7.39s    p(99)=8.88s max=9.34s 
+    query_default_created_desc_failed........: 13     0.105314/s
+    query_education_gender...................: avg=1.43s    min=84.76ms med=1.18s    p(90)=2.89s   p(95)=3.64s    p(99)=4.3s  max=4.83s 
+    query_education_gender_failed............: 23     0.186324/s
+    query_last_login_last_30d................: avg=1.42s    min=54.39ms med=640.49ms p(90)=3.88s   p(95)=5.12s    p(99)=7.3s  max=9.39s 
+    query_last_login_last_30d_failed.........: 27     0.218729/s
+    query_location_pune......................: avg=3.05s    min=64.49ms med=2.69s    p(90)=5.76s   p(95)=6.58s    p(99)=8.98s max=9.85s 
+    query_location_pune_failed...............: 20     0.162021/s
+    query_page2_size20_created_desc..........: avg=2.83s    min=64.84ms med=2.76s    p(90)=5.12s   p(95)=6.24s    p(99)=8.86s max=9.58s 
+    query_page2_size20_created_desc_failed...: 25     0.202526/s
+    unexpected_statuses......................: 174    1.409584/s
+
+    HTTP
+    http_req_duration........................: avg=1.98s    min=51.87ms med=1.32s    p(90)=4.52s   p(95)=5.62s    p(99)=8.11s max=9.85s 
+      { expected_response:true }.............: avg=2.07s    min=51.87ms med=1.45s    p(90)=4.58s   p(95)=5.71s    p(99)=8.14s max=9.85s 
+    http_req_failed..........................: 4.91%  174 out of 3541
+    http_reqs................................: 3541   28.685843/s
+
+    EXECUTION
+    dropped_iterations.......................: 64     0.518468/s
+    iteration_duration.......................: avg=1.98s    min=52.38ms med=1.32s    p(90)=4.53s   p(95)=5.62s    p(99)=8.11s max=10.08s
+    iterations...............................: 3537   28.653439/s
+    vus......................................: 32     min=0           max=113
+    vus_max..................................: 115    min=60          max=115
+
+    NETWORK
+    data_received............................: 14 MB  115 kB/s
+    data_sent................................: 2.2 MB 18 kB/s
+
+
+

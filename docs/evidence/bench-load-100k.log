@@ -1,0 +1,12 @@
+[2026-12-28T15:22:57.313Z] bulk import starting: prefix=bench rows=100000 start=0 batchSize=5000 tenants=bc908c0f-5bae-47d9-b1d2-09089ac14b1f,21d17371-97ce-48ce-bfac-7d26052732a7 (ACME-2026,GLOBEX-2026)
+[2026-12-28T15:22:57.843Z] progress processed=10000/100000 inserted=10000 batches=2/20 elapsed=0.5s rate=19231 rows/s (processed)
+[2026-12-28T15:22:58.335Z] progress processed=20000/100000 inserted=20000 batches=4/20 elapsed=1.0s rate=19763 rows/s (processed)
+[2026-12-28T15:22:58.842Z] progress processed=30000/100000 inserted=30000 batches=6/20 elapsed=1.5s rate=19750 rows/s (processed)
+[2026-12-28T15:22:59.404Z] progress processed=40000/100000 inserted=40000 batches=8/20 elapsed=2.1s rate=19222 rows/s (processed)
+[2026-12-28T15:22:59.929Z] progress processed=50000/100000 inserted=50000 batches=10/20 elapsed=2.6s rate=19186 rows/s (processed)
+[2026-12-28T15:23:00.483Z] progress processed=60000/100000 inserted=60000 batches=12/20 elapsed=3.2s rate=18987 rows/s (processed)
+[2026-12-28T15:23:01.086Z] progress processed=70000/100000 inserted=70000 batches=14/20 elapsed=3.8s rate=18602 rows/s (processed)
+[2026-12-28T15:23:01.669Z] progress processed=80000/100000 inserted=80000 batches=16/20 elapsed=4.3s rate=18408 rows/s (processed)
+[2026-12-28T15:23:02.261Z] progress processed=90000/100000 inserted=90000 batches=18/20 elapsed=4.9s rate=18226 rows/s (processed)
+[2026-12-28T15:23:03.021Z] progress processed=100000/100000 inserted=100000 batches=20/20 elapsed=5.7s rate=17550 rows/s (processed)
+[2026-12-28T15:23:03.086Z] bulk import finished: prefix=bench requested=100000 start=0 inserted=100000 skipped=0 batches=20 elapsed=5.76s insert_rate=17352 rows/s processed_rate=17352 rows/s

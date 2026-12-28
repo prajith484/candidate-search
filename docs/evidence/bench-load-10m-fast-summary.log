@@ -1,0 +1,15 @@
+Parallel load of the remaining 6,790,000 rows (four gaps of 1,697,500 rows) with only PK + unique email indexes live
+started_local=2026-12-28T21:10:58.1011148+05:30
+worker 1 start=2265000 rows=1697500 pid=18296 log=docs/evidence/bench-load-10m-fast-w1.log
+worker 2 start=4277500 rows=1697500 pid=9592 log=docs/evidence/bench-load-10m-fast-w2.log
+worker 3 start=6290000 rows=1697500 pid=396 log=docs/evidence/bench-load-10m-fast-w3.log
+worker 4 start=8302500 rows=1697500 pid=10924 log=docs/evidence/bench-load-10m-fast-w4.log
+finished_local=2026-12-28T21:12:29.9787452+05:30
+worker 1 exit= inserted=1697500 finished_line=[2026-12-28T15:42:29.485Z] bulk import finished: prefix=bench requested=1697500 start=2265000 inserted=1697500 skipped=0 batches=340 elapsed=91.09s insert_rate=18636 rows/s processed_rate=18636 rows/s
+worker 2 exit= inserted=1697500 finished_line=[2026-12-28T15:42:29.735Z] bulk import finished: prefix=bench requested=1697500 start=4277500 inserted=1697500 skipped=0 batches=340 elapsed=91.32s insert_rate=18588 rows/s processed_rate=18588 rows/s
+worker 3 exit= inserted=1697500 finished_line=[2026-12-28T15:42:29.967Z] bulk import finished: prefix=bench requested=1697500 start=6290000 inserted=1697500 skipped=0 batches=340 elapsed=91.49s insert_rate=18554 rows/s processed_rate=18554 rows/s
+worker 4 exit= inserted=1697500 finished_line=[2026-12-28T15:42:29.515Z] bulk import finished: prefix=bench requested=1697500 start=8302500 inserted=1697500 skipped=0 batches=340 elapsed=90.97s insert_rate=18660 rows/s processed_rate=18660 rows/s
+wall_seconds=91.88
+total_inserted=6790000
+aggregate_insert_rate_rows_per_sec=73903
+

@@ -1,0 +1,5 @@
+# Shell scripts inside the repo must stay LF even when checked out on Windows,
+# otherwise they fail inside the Linux PostgreSQL container.
+*.sh text eol=lf
+docker-compose.yml text eol=lf
+Dockerfile text eol=lf

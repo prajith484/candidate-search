@@ -1,0 +1,7 @@
+k6 during-import run with API pool capped at 80 connections (Maximum Pool Size=80); parallel 4-worker load in progress
+k6_start_local=2026-12-28T21:03:18.3909785+05:30
+bench_rows_at_k6_start=2150000
+k6_end_local=2026-12-28T21:05:33.8792276+05:30
+k6_exit=99
+bench_rows_at_k6_end=2490000
+

@@ -1,0 +1,45 @@
+# PostgreSQL + the ASP.NET Core API.
+# Docker Compose reads the variable values below from the repo-root .env file.
+services:
+  db:
+    image: postgres:18.1-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}"
+      POSTGRES_DB: candidate_search
+      APP_OWNER_PASSWORD: "${APP_OWNER_PASSWORD:?set APP_OWNER_PASSWORD in .env}"
+      APP_USER_PASSWORD: "${APP_USER_PASSWORD:?set APP_USER_PASSWORD in .env}"
+    ports:
+      - "5433:5432"
+    volumes:
+      # PostgreSQL 18 images store data under /var/lib/postgresql (versioned subfolder).
+      - pgdata:/var/lib/postgresql
+      - ./scripts/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d candidate_search"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Same credentials as .env, but pointing at the compose service name instead of localhost.
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=candidate_search;Username=app_user;Password=${APP_USER_PASSWORD:?set APP_USER_PASSWORD in .env};Maximum Pool Size=80"
+      ConnectionStrings__Migrations: "Host=db;Port=5432;Database=candidate_search;Username=app_owner;Password=${APP_OWNER_PASSWORD:?set APP_OWNER_PASSWORD in .env}"
+      # Apply pending EF migrations as app_owner before starting; requests still run as app_user.
+      Database__MigrateOnStartup: "true"
+      Jwt__SigningKey: "${Jwt__SigningKey:?set Jwt__SigningKey in .env}"
+    ports:
+      - "5080:8080"
+
+volumes:
+  pgdata:

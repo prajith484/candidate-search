@@ -1,0 +1,65 @@
+Test run for C:\Users\praji\Desktop\candidate-search\backend\CandidateSearch.Tests\bin\Debug\net10.0\CandidateSearch.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+C:\Users\praji\Desktop\candidate-search\backend\CandidateSearch.Tests\bin\Debug\net10.0\CandidateSearch.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.55]   Discovering: CandidateSearch.Tests
+[xUnit.net 00:00:00.63]   Discovered:  CandidateSearch.Tests
+[xUnit.net 00:00:00.66]   Starting:    CandidateSearch.Tests
+info: Program[0]
+      Database migrations applied.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\praji\Desktop\candidate-search\backend\CandidateSearch.Api
+  Passed CandidateSearch.Tests.CrossTenantAccessTests.Search_returns_only_the_callers_tenant_and_excludes_the_caller [3 s]
+  Passed CandidateSearch.Tests.CrossTenantAccessTests.Search_rejects_missing_tokens_and_tokens_with_a_tampered_tenant_claim [268 ms]
+  Passed CandidateSearch.Tests.CrossTenantAccessTests.Filters_matching_another_tenants_rows_return_nothing_for_this_tenant [702 ms]
+  Passed CandidateSearch.Tests.CrossTenantAccessTests.Row_level_security_enforces_isolation_for_the_non_owner_app_user [32 ms]
+  Passed CandidateSearch.Tests.ConcurrentImportTests.Row_level_security_blocks_an_import_from_writing_into_another_tenant [71 ms]
+  Standard Output Messages:
+ [2026-12-28T15:51:50.3732435Z] malicious import (session scoped to tenant B, rows carry tenant A) starting (150 rows)
+ [2026-12-28T15:51:50.3732694Z] valid import for tenant B starting (200 rows)
+ [2026-12-28T15:51:50.4372301Z] valid import for tenant B finished inserted=200/200 elapsed=60 ms
+ [2026-12-28T15:51:50.4375508Z] malicious import rejected by PostgreSQL: SqlState=42501 Message=new row violates row-level security policy for table "candidates"
+
+
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:07.28]   Finished:    CandidateSearch.Tests
+  Passed CandidateSearch.Tests.ConcurrentImportTests.Concurrent_imports_for_different_tenants_stay_in_their_own_tenant [702 ms]
+  Standard Output Messages:
+ [2026-12-28T15:51:50.4499545Z] A-worker-2 starting (500 rows)
+ [2026-12-28T15:51:50.4499649Z] B-worker-1 starting (500 rows)
+ [2026-12-28T15:51:50.4499760Z] A-worker-1 starting (500 rows)
+ [2026-12-28T15:51:50.4499841Z] B-worker-2 starting (500 rows)
+ [2026-12-28T15:51:50.4808245Z] B-worker-1 finished inserted=500/500 elapsed=30 ms
+ [2026-12-28T15:51:50.4831043Z] A-worker-2 finished inserted=500/500 elapsed=33 ms
+ [2026-12-28T15:51:50.5214774Z] A-worker-1 finished inserted=500/500 elapsed=71 ms
+ [2026-12-28T15:51:50.6287825Z] B-worker-2 finished inserted=500/500 elapsed=178 ms
+
+
+  Passed CandidateSearch.Tests.ConcurrentImportTests.Concurrent_overlapping_imports_are_idempotent [41 ms]
+  Standard Output Messages:
+ [2026-12-28T15:51:51.1490026Z] overlap worker 2 starting (400 identical rows)
+ [2026-12-28T15:51:51.1490093Z] overlap worker 1 starting (400 identical rows)
+ [2026-12-28T15:51:51.1716462Z] overlap worker 1 finished inserted=400/400 elapsed=22 ms
+ [2026-12-28T15:51:51.1739791Z] overlap worker 2 finished inserted=0/400 elapsed=24 ms
+ [2026-12-28T15:51:51.1855786Z] re-import after overlap inserted=0/400
+
+
+  Passed CandidateSearch.Tests.ConcurrentImportTests.Searches_remain_consistent_while_imports_are_running [778 ms]
+  Standard Output Messages:
+ [2026-12-28T15:51:51.9182676Z] live import worker 3 inserted=1200 rows in 417 ms (16 batches x 75)
+ [2026-12-28T15:51:51.9182796Z] live import worker 2 inserted=1200 rows in 417 ms (16 batches x 75)
+ [2026-12-28T15:51:51.9182608Z] live import worker 0 inserted=1200 rows in 417 ms (16 batches x 75)
+ [2026-12-28T15:51:51.9482455Z] live import worker 1 inserted=1200 rows in 447 ms (16 batches x 75)
+ [2026-12-28T15:51:51.9623722Z] search loop: 104 searches in 508 ms while imports ran; totalCount min=0 max=4800 final=4800; partial observations=77; failures=0; distinct ids seen=112
+
+
+
+Test Run Successful.
+Total tests: 8
+     Passed: 8
+ Total time: 7.9701 Seconds

@@ -1,0 +1,51 @@
+
+
+  Γûê THRESHOLDS 
+
+    checks
+    Γ£ô 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    Γ£ô 'p(95)<1500' p(95)=221.55ms
+
+    http_req_failed
+    Γ£ô 'rate<0.01' rate=0.00%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 1800    57.809744/s
+    checks_succeeded...: 100.00% 1800 out of 1800
+    checks_failed......: 0.00%   0 out of 1800
+
+    Γ£ô status is 200
+    Γ£ô body has search shape
+
+    CUSTOM
+    query_age_25_35_asc...............: avg=72.49ms  min=35.4ms   med=63.46ms  p(90)=116.03ms p(95)=152.08ms p(99)=167.08ms max=169.83ms
+    query_age_desc_page3..............: avg=150.36ms min=90.21ms  med=136.69ms p(90)=214.16ms p(95)=229.36ms p(99)=263.28ms max=268.02ms
+    query_combined_filters............: avg=103.64ms min=67.27ms  med=97.34ms  p(90)=134.75ms p(95)=157.07ms p(99)=169.09ms max=178.13ms
+    query_default_created_desc........: avg=138.25ms min=89.14ms  med=126.26ms p(90)=174.79ms p(95)=228.35ms p(99)=296.33ms max=320.51ms
+    query_education_gender............: avg=93.3ms   min=57.85ms  med=84.49ms  p(90)=143.08ms p(95)=151.93ms p(99)=162.86ms max=165.36ms
+    query_last_login_last_30d.........: avg=134.37ms min=68.47ms  med=135.28ms p(90)=178.36ms p(95)=187.31ms p(99)=221.14ms max=276.06ms
+    query_location_pune...............: avg=197.7ms  min=134.91ms med=179.64ms p(90)=285.15ms p(95)=330.05ms p(99)=375.53ms max=378.96ms
+    query_page2_size20_created_desc...: avg=137.58ms min=86.67ms  med=126.65ms p(90)=180.73ms p(95)=203.61ms p(99)=230.5ms  max=321.81ms
+
+    HTTP
+    http_req_duration.................: avg=129.24ms min=35.4ms   med=121.43ms p(90)=188.9ms  p(95)=221.55ms p(99)=315.3ms  max=378.96ms
+      { expected_response:true }......: avg=129.24ms min=35.4ms   med=121.43ms p(90)=188.9ms  p(95)=221.55ms p(99)=315.3ms  max=378.96ms
+    http_req_failed...................: 0.00%  0 out of 904
+    http_reqs.........................: 904    29.033338/s
+
+    EXECUTION
+    iteration_duration................: avg=129ms    min=35.4ms   med=121.6ms  p(90)=188.12ms p(95)=219.74ms p(99)=315.83ms max=379.97ms
+    iterations........................: 900    28.904872/s
+    vus...............................: 3      min=0        max=5 
+    vus_max...........................: 60     min=60       max=60
+
+    NETWORK
+    data_received.....................: 3.8 MB 121 kB/s
+    data_sent.........................: 551 kB 18 kB/s
+
+
+

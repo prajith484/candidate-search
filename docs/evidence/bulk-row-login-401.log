@@ -1,0 +1,4 @@
+Bulk-imported row cannot log in (password_hash is a non-bcrypt sentinel)
+request: POST /api/auth/login email=bench-0@bulk.example.test
+{"message":"Invalid email or password."}
+HTTP 401 time=0.040647s

@@ -1,0 +1,23 @@
+captured_utc=2026-12-28THH24:50:53Z
+tenants=2
+refresh_tokens=29
+total_candidates=10000107
+bench_rows=10000000
+bench_min_idx=0 max_idx=9999999 contiguous=true
+non_bench_rows=107
+k6_users=14
+ACME-2026 total=5015059 bench=5015000
+GLOBEX-2026 total=4985048 bench=4985000
+database_size=5605 MB
+candidates_heap=1652 MB candidates_indexes=3943 MB candidates_total=5596 MB
+rls_enabled=true rls_forced=false
+ux_candidates_email=835 MB
+ix_candidates_tenant_last_login_asc=563 MB
+ix_candidates_tenant_last_login_desc=563 MB
+ix_candidates_tenant_dob=474 MB
+ix_candidates_tenant_dob_asc=474 MB
+ix_candidates_tenant_created=474 MB
+PK_candidates=215 MB
+ix_candidates_tenant_location_trgm=210 MB
+ix_candidates_tenant_gender=68 MB
+ix_candidates_tenant_education=68 MB

@@ -1,0 +1,89 @@
+===== Auth + basic search =====
+PASS  no token -> 401  code=401 body={"message":"Unauthorized."}
+
+PASS  garbage token -> 401  code=401
+PASS  alice default totalCount = tenant rows minus self  code=200 totalCount=41 sql=41
+PASS  default page: 10 items, page 1, pageSize 10, totalPages 5  items=10 page=1 totalPages=5
+PASS  caller (alice id 5) not in results  
+PASS  all returned ids belong to Acme  foreign=0
+PASS  default sort createdAt desc, id desc  
+PASS  item fields  age,createdAt,education,gender,id,lastLoginAt,location,name
+PASS  response fields  items,page,pageSize,totalCount,totalPages
+first item: {"id":232,"name":"Kavya Nair","age":42,"gender":"Female","education":"PhD","location":"Austin, USA","createdAt":"2026-12-24T23:53:13.0282Z","lastLoginAt":"2026-12-24T23:53:13.0282Z"}
+PASS  bob (Globex) sees only Globex rows minus self  totalCount=40 sql=40
+PASS  bob page ids all Globex  foreign=0
+PASS  alice and bob results are disjoint  
+===== Paging and page size =====
+PASS  pageSize=50 returns all 41 in one page  items=41 totalPages=1
+PASS  all 41 ids unique and exclude alice  
+PASS  pageSize=20 page=2 -> 20 items, totalPages 3  items=20 page=2 totalPages=3
+PASS  pageSize=20 page=3 -> 1 item  items=1
+PASS  page beyond end -> 200, empty items, totalCount intact  code=200 items=0
+PASS  pages 1..5 cover 41 distinct ids  count=41
+PASS  pageSize=15 -> 400 errors.pageSize  {"errors":{"pageSize":["Page size must be 10, 20 or 50."]}}
+
+PASS  page=0 -> 400 errors.page  {"errors":{"page":["Page must be between 1 and 1000000."]}}
+
+PASS  page=abc -> 400 errors.page  {"errors":{"page":["Page must be a whole number."]}}
+
+===== Age filter =====
+PASS  age 25-30 count matches SQL  totalCount=6 sql=6
+PASS  all returned ages within 25-30  
+PASS  minAge=50 count matches SQL, all ages >= 50  totalCount=11 sql=11
+PASS  maxAge=24 count matches SQL, all ages <= 24  totalCount=4 sql=4
+PASS  minAge > maxAge -> 400 errors.maxAge  {"errors":{"maxAge":["Maximum age must be greater than or equal to minimum age."]}}
+
+PASS  minAge=-1 -> 400  {"errors":{"minAge":["Minimum age must be between 0 and 120."]}}
+
+PASS  maxAge=abc -> 400  {"errors":{"maxAge":["Maximum age must be a whole number."]}}
+
+===== Gender filter =====
+PASS  gender=Female count matches SQL, all items Female  totalCount=16 sql=16
+PASS  gender=Male count matches SQL, all items Male  totalCount=20 sql=20
+PASS  gender=Other count matches SQL, all items Other  totalCount=4 sql=4
+PASS  gender=female count matches SQL, all items Female  totalCount=16 sql=16
+PASS  gender=Robot -> 400 errors.gender  {"errors":{"gender":["Gender must be Female, Male or Other."]}}
+
+===== Location filter =====
+PASS  location=india count matches SQL, all contain india (case-insensitive)  totalCount=30 sql=30
+PASS  location=delhi count matches SQL  totalCount=4 sql=4
+PASS  location=%25 matches no rows (wildcard escaped)  totalCount=0
+PASS  location=_ matches no rows (wildcard escaped)  totalCount=0
+PASS  location whitespace ignored  totalCount=41
+===== Education filter =====
+PASS  education IN (B.Tech, MBA) count matches SQL  totalCount=16 sql=16
+PASS  education=b.tech canonicalised  totalCount=8 sql=8
+PASS  empty education entries ignored  totalCount=8
+PASS  education=B.Sc -> 400 errors.education  {"errors":{"education":["Education must be one of: B.Tech, M.Tech, MBA, MCA, PhD."]}}
+
+===== Date filters =====
+PASS  created range count matches SQL, all items inside  totalCount=6 sql=6
+PASS  created today count matches SQL  totalCount=0 sql=0
+PASS  createdFrom > createdTo -> 400 errors.createdTo  {"errors":{"createdTo":["Created to must be on or after created from."]}}
+
+PASS  invalid date -> 400 errors.createdFrom  {"errors":{"createdFrom":["Created from must be a valid date in yyyy-MM-dd format."]}}
+
+PASS  last login range matches SQL, nulls excluded  totalCount=13 sql=13
+PASS  invalid lastLoginFrom -> 400  {"errors":{"lastLoginFrom":["Last login from must be a valid date in yyyy-MM-dd format."]}}
+
+PASS  lastLoginFrom > lastLoginTo -> 400 errors.lastLoginTo  {"errors":{"lastLoginTo":["Last login to must be on or after last login from."]}}
+
+===== Sorting =====
+PASS  createdAt asc ordered, 41 items  
+PASS  age desc: non-increasing and NULL ages last  ages=60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,
+PASS  age asc: non-decreasing and NULL ages last  first=21 lastNonNull=60
+PASS  lastLoginAt desc: ordered, NULLs last  nullCount=10
+PASS  lastLoginAt asc: ordered, NULLs last  nullCount=10
+PASS  sortBy=name -> 400 errors.sortBy  {"errors":{"sortBy":["Sort by must be createdAt, lastLoginAt or age."]}}
+
+PASS  sortDir=up -> 400 errors.sortDir  {"errors":{"sortDir":["Sort direction must be asc or desc."]}}
+
+===== Combined filters + multiple errors =====
+PASS  combined filters count matches SQL (non-empty) and items satisfy all  totalCount=5 sql=5 items=5 ages=25,33,35,43,45
+PASS  multiple validation errors grouped by field  keys=gender,maxAge,pageSize,sortBy body={"errors":{"maxAge":["Maximum age must be greater than or equal to minimum age."],"gender":["Gender must be Female, Male or Other."],"sortBy":["Sort by must be createdAt, lastLoginAt or age."],"pageSize":["Page size must be 10, 20 or 50."]}}
+
+===== Empty result =====
+PASS  no matches -> 200, items empty, totalCount 0, totalPages 0  body={"items":[],"totalCount":0,"page":1,"pageSize":10,"totalPages":0}
+
+
+SUMMARY pass=59 fail=0

@@ -1,0 +1,79 @@
+Timing is on.
+SET maintenance_work_mem = '512MB';
+SET
+Time: 0.127 ms
+SET max_parallel_maintenance_workers = 2;
+SET
+Time: 0.062 ms
+SHOW maintenance_work_mem;
+ maintenance_work_mem 
+----------------------
+ 512MB
+(1 row)
+
+Time: 0.814 ms
+SHOW max_parallel_maintenance_workers;
+ max_parallel_maintenance_workers 
+----------------------------------
+ 2
+(1 row)
+
+Time: 0.085 ms
+Rebuilding ix_candidates_tenant_created
+CREATE INDEX ix_candidates_tenant_created ON candidates (tenant_id, created_at DESC, id DESC);
+CREATE INDEX
+Time: 36446.735 ms (00:36.447)
+Rebuilding ix_candidates_tenant_dob
+CREATE INDEX ix_candidates_tenant_dob ON candidates (tenant_id, date_of_birth, id);
+CREATE INDEX
+Time: 24219.152 ms (00:24.219)
+Rebuilding ix_candidates_tenant_education
+CREATE INDEX ix_candidates_tenant_education ON candidates (tenant_id, education);
+CREATE INDEX
+Time: 7773.530 ms (00:07.774)
+Rebuilding ix_candidates_tenant_gender
+CREATE INDEX ix_candidates_tenant_gender ON candidates (tenant_id, gender);
+CREATE INDEX
+Time: 8829.334 ms (00:08.829)
+Rebuilding ix_candidates_tenant_last_login_desc
+CREATE INDEX ix_candidates_tenant_last_login_desc
+    ON candidates (tenant_id, (last_login_at IS NULL), last_login_at DESC, id DESC);
+CREATE INDEX
+Time: 26490.805 ms (00:26.491)
+Rebuilding ix_candidates_tenant_last_login_asc
+CREATE INDEX ix_candidates_tenant_last_login_asc
+    ON candidates (tenant_id, (last_login_at IS NULL), last_login_at ASC, id ASC);
+CREATE INDEX
+Time: 25094.899 ms (00:25.095)
+Rebuilding ix_candidates_tenant_dob_asc
+CREATE INDEX ix_candidates_tenant_dob_asc
+    ON candidates (tenant_id, (date_of_birth IS NULL), date_of_birth DESC, id ASC);
+CREATE INDEX
+Time: 24042.845 ms (00:24.043)
+Rebuilding ix_candidates_tenant_location_trgm
+CREATE INDEX ix_candidates_tenant_location_trgm
+    ON candidates USING gin (tenant_id, location gin_trgm_ops);
+CREATE INDEX
+Time: 18234.228 ms (00:18.234)
+ANALYZE candidates
+ANALYZE candidates;
+ANALYZE
+Time: 1648.504 ms (00:01.649)
+Indexes after rebuild
+SELECT indexrelname, pg_size_pretty(pg_relation_size(indexrelid)) AS size
+FROM pg_stat_user_indexes WHERE relname = 'candidates' ORDER BY pg_relation_size(indexrelid) DESC;
+             indexrelname             |  size  
+--------------------------------------+--------
+ ux_candidates_email                  | 835 MB
+ ix_candidates_tenant_last_login_asc  | 563 MB
+ ix_candidates_tenant_last_login_desc | 563 MB
+ ix_candidates_tenant_dob             | 474 MB
+ ix_candidates_tenant_dob_asc         | 474 MB
+ ix_candidates_tenant_created         | 474 MB
+ PK_candidates                        | 215 MB
+ ix_candidates_tenant_location_trgm   | 210 MB
+ ix_candidates_tenant_gender          | 68 MB
+ ix_candidates_tenant_education       | 68 MB
+(10 rows)
+
+Time: 28.172 ms

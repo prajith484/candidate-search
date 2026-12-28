@@ -1,0 +1,29 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# .NET build output
+**/bin/
+**/obj/
+**/*.user
+*.log
+# Verification and benchmark logs are committed as evidence.
+!docs/evidence/*.log
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Benchmarks and test artifacts (generated locally)
+artifacts/
+benchmarks/results/*.json
+benchmarks/results/*.log
+
+# Editors / OS
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

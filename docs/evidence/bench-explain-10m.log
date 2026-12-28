@@ -1,0 +1,83 @@
+Timing is on.
+BEGIN
+Time: 0.093 ms
+SET
+Time: 0.854 ms
+              set_config              
+--------------------------------------
+ bc908c0f-5bae-47d9-b1d2-09089ac14b1f
+(1 row)
+
+Time: 4.842 ms
+=== default count (tenant A, caller 5 excluded) ===
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=280143.04..280143.05 rows=1 width=8) (actual time=502.573..514.600 rows=1.00 loops=1)
+   Buffers: shared hit=15821 read=195637
+   ->  Gather  (cost=280142.83..280143.04 rows=2 width=8) (actual time=502.511..514.595 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=15821 read=195637
+         ->  Partial Aggregate  (cost=279142.83..279142.84 rows=1 width=8) (actual time=481.872..481.873 rows=1.00 loops=3)
+               Buffers: shared hit=15821 read=195637
+               ->  Result  (cost=0.01..273934.38 rows=2083378 width=0) (actual time=0.557..415.490 rows=1671685.67 loops=3)
+                     One-Time Filter: ((NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid)
+                     Buffers: shared hit=15821 read=195637
+                     ->  Parallel Seq Scan on candidates c  (cost=0.01..273934.38 rows=2083378 width=0) (actual time=0.552..312.805 rows=1671685.67 loops=3)
+                           Filter: ((id <> 5) AND (tenant_id = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid))
+                           Rows Removed by Filter: 1661683
+                           Buffers: shared hit=15821 read=195637
+ Planning:
+   Buffers: shared hit=258 read=37
+ Planning Time: 17.849 ms
+ Execution Time: 514.689 ms
+(19 rows)
+
+Time: 567.937 ms
+=== default page (created desc, first 10) ===
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.56..2.49 rows=10 width=65) (actual time=0.079..0.124 rows=10.00 loops=1)
+   Buffers: shared hit=10 read=4
+   ->  Result  (cost=0.56..966627.67 rows=5000108 width=65) (actual time=0.078..0.122 rows=10.00 loops=1)
+         One-Time Filter: ((NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid)
+         Buffers: shared hit=10 read=4
+         ->  Index Scan using ix_candidates_tenant_created on candidates c  (cost=0.56..966627.67 rows=5000108 width=65) (actual time=0.071..0.113 rows=10.00 loops=1)
+               Index Cond: (tenant_id = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid)
+               Filter: (id <> 5)
+               Index Searches: 1
+               Buffers: shared hit=10 read=4
+ Planning:
+   Buffers: shared hit=86
+ Planning Time: 0.318 ms
+ Execution Time: 0.146 ms
+(14 rows)
+
+Time: 9.380 ms
+=== location count (Pune) ===
+                                                                                QUERY PLAN                                                                                 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=285388.99..285389.00 rows=1 width=8) (actual time=678.627..689.507 rows=1.00 loops=1)
+   Buffers: shared hit=15815 read=195643
+   ->  Gather  (cost=285388.78..285388.99 rows=2 width=8) (actual time=678.423..689.499 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=15815 read=195643
+         ->  Partial Aggregate  (cost=284388.78..284388.79 rows=1 width=8) (actual time=658.829..658.830 rows=1.00 loops=3)
+               Buffers: shared hit=15815 read=195643
+               ->  Result  (cost=0.01..284347.11 rows=16667 width=0) (actual time=0.979..656.419 rows=46335.67 loops=3)
+                     One-Time Filter: ((NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid)
+                     Buffers: shared hit=15815 read=195643
+                     ->  Parallel Seq Scan on candidates c  (cost=0.01..284347.11 rows=16667 width=0) (actual time=0.974..653.377 rows=46335.67 loops=3)
+                           Filter: ((location IS NOT NULL) AND (id <> 5) AND (tenant_id = 'bc908c0f-5bae-47d9-b1d2-09089ac14b1f'::uuid) AND (location ~~* '%Pune%'::text))
+                           Rows Removed by Filter: 3287033
+                           Buffers: shared hit=15815 read=195643
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.130 ms
+ Execution Time: 689.544 ms
+(19 rows)
+
+Time: 690.062 ms
+ROLLBACK
+Time: 0.118 ms

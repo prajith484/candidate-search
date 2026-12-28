@@ -1,0 +1,7 @@
+Sequential phase of the 10M-row load (prefix=bench)
+====================================================
+This run loaded rows 1000000..1949999 (950,000 rows) of the planned 9M incremental load in a single process.
+It was stopped on purpose at 950,000 rows (total dataset 1,950,000 rows) when throughput had fallen to ~3.6k rows/s
+because the single backend was CPU-bound; the remaining 8,050,000 rows (1950000..9999999) were loaded by four
+parallel loader processes (see bench-load-10m-worker-*.log and bench-load-10m-worker-summary.log).
+The SQL evidence confirms the bench dataset is contiguous with no gaps: 0..1949999 after this phase.

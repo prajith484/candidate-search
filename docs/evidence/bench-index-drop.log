@@ -1,0 +1,23 @@
+Timing is on.
+DROP INDEX
+Time: 13.896 ms
+DROP INDEX
+Time: 19.562 ms
+DROP INDEX
+Time: 19.444 ms
+DROP INDEX
+Time: 19.115 ms
+DROP INDEX
+Time: 22.585 ms
+DROP INDEX
+Time: 20.699 ms
+DROP INDEX
+Time: 3.365 ms
+DROP INDEX
+Time: 2.865 ms
+                      ?column?                       
+-----------------------------------------------------
+ remaining_indexes=PK_candidates,ux_candidates_email
+(1 row)
+
+Time: 14.976 ms

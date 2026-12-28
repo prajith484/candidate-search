@@ -1,0 +1,12 @@
+Extract from API process log for the 10M-row, 30-rps k6 run (docs/evidence/bench-search-10m.log)
+Source: API process launched with ConnectionStrings__Default Maximum Pool Size=80 (local .env)
+API log bytes captured: 320116
+fail: ExceptionHandlerMiddleware lines (one per HTTP 500): 97
+Pool-exhausted exceptions (NpgsqlException 'The connection pool has been exhausted ... Max Pool Size (currently 80) ... Timeout (currently 15 seconds)'): 89
+Command timeouts during reading ('Timeout during reading attempt'): 24 occurrences = 8 failures x 3 stack lines
+53300 remaining-connection-slot errors: 0
+unexpected_statuses in k6: 97 (HTTP 500)
+
+Representative exception lines:
+Npgsql.NpgsqlException (0x80004005): The connection pool has been exhausted, either raise 'Max Pool Size' (currently 80) or 'Timeout' (currently 15 seconds) in your connection string.
+---> System.TimeoutException: Timeout during reading attempt
